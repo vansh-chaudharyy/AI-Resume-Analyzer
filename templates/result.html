@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Report</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>🤖 AI Resume Analysis</h1>
+
+
+    <div class="score-card">
+
+        <h2>Resume Score</h2>
+
+        <div class="circle"
+     style="--score: {{ score }}%">
+
+    <span>
+        {{ score }}%
+    </span>
+
+</div>
+
+    </div>
+
+
+    <div class="skills-card">
+
+        <h2>✅ Skills Found</h2>
+
+        <div class="skills">
+
+            {% for skill in found_skills %}
+
+            <span class="skill found">
+                {{ skill }}
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+
+    <div class="skills-card">
+
+        <h2>❌ Skills Missing</h2>
+
+        <div class="skills">
+
+            {% for skill in missing_skills %}
+
+            <span class="skill missing">
+                {{ skill }}
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <div class="suggestion">
+
+        <h2>💡 AI Suggestions</h2>
+
+        <ul>
+
+{% for suggestion in suggestions %}
+
+<li>
+    {{ suggestion }}
+</li>
+
+{% endfor %}
+
+</ul>
+
+    </div>
+
+<a href="/download">
+
+<button class="download-btn">
+    📄 Download Report
+</button>
+
+</a>
+</div>
+
+
+</body>
+
+</html>

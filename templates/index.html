@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🤖 AI Resume Analyzer</h1>
+
+        <h2>Analyze your resume with Artificial Intelligence</h2>
+
+        <p>
+            Upload your resume and get AI-powered insights,
+            skill analysis, and improvement suggestions.
+        </p>
+
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+
+    <input type="file" name="resume">
+
+    <button type="submit" onclick="showLoading()">
+        Analyze Resume 🚀
+    </button>
+
+</form>
+
+    </div>
+<div id="loading">
+
+    🤖 AI is analyzing your resume...
+
+</div>
+
+
+<script>
+
+function showLoading(){
+
+    document.getElementById("loading").style.display="block";
+
+}
+
+</script>
+</body>
+
+</html>
